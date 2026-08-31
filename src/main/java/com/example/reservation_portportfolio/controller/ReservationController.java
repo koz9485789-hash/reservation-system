@@ -1,8 +1,6 @@
 package com.example.reservation_portportfolio.controller;
 
-
 import org.springframework.http.HttpStatus;
-
 import com.example.reservation_portportfolio.entity.Member;
 import com.example.reservation_portportfolio.repository.MemberRepository;
 import org.springframework.http.ResponseEntity;
@@ -39,5 +37,13 @@ public class ReservationController {
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<String> handleIllegalState(IllegalStateException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+    @PatchMapping("/{id}/confirm")
+        public Reservation confirm(@PathVariable Long id) {
+        return reservationService.confirmReservation(id);
+    }
+    @PatchMapping("/{id}/cancel")
+        public Reservation cancel(@PathVariable Long id){
+        return  reservationService.cancelReservation(id);
     }
 }

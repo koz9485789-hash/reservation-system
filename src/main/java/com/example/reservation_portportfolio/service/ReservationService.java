@@ -6,6 +6,7 @@ import com.example.reservation_portportfolio.entity.ReservationSlot;
 import com.example.reservation_portportfolio.entity.ReservationStatus;
 import com.example.reservation_portportfolio.repository.ReservationRepository;
 import com.example.reservation_portportfolio.repository.ReservationSlotRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -37,6 +38,27 @@ public class ReservationService {
 
  public List<Reservation> getAllReservations() {
         return reservationRepository.findAll();
+ }
+ @Transactional
+    public Reservation confirmReservation(Long id) {
+        Reservation reservation =  reservationRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("예약이 존재하지 않습니다."));
+
+        reservation.setStatus(ReservationStatus.CONFIRMED);
+
+        return reservation;
+ }
+ @Transactional
+    public Reservation cancelReservation(Long id) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("예약이 존재하지 않습니다."));
+
+        reservation.setStatus(ReservationStatus.CANCELLED);
+
+        ReservationSlot slot = reservation.getSlot();
+        slot.setCurrentCount(slot.getCurrentCount() -1);
+
+        return reservation;
  }
 
 }
