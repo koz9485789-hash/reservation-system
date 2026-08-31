@@ -54,6 +54,19 @@ Entity-Repository-Service-Controller 계층 구조와 JPA 연관관계, 예외 �
 
 전체 예약 목록을 배열로 반환합니다.
 
+### 예약 승인
+
+PATCH /reservations/{id}/confirm
+
+
+예약 상태를 `PENDING` → `CONFIRMED`로 변경합니다.
+
+### 예약 취소
+
+PATCH /reservations/{id}/cancel
+
+
+예약 상태를 `CANCELLED`로 변경하고, 연결된 슬롯의 현재 예약 인원(`currentCount`)을 1 감소시킵니다.
 ## ERD
 
 - `Member`: 예약자 정보
